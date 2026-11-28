@@ -190,24 +190,15 @@ public class DepartmentManagementPanel extends JPanel {
     }
 
     private JPanel createFormRow(){
-        JPanel row = new JPanel(new GridBagLayout());
+        JPanel row = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         row.setOpaque(false);
         row.setAlignmentX(Component.LEFT_ALIGNMENT);
         row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 46));
-        
-        GridBagConstraints c = new GridBagConstraints();
-        c.gridy=0;
-        c.anchor = GridBagConstraints.CENTER;
-        c.fill = GridBagConstraints.HORIZONTAL;
-        c.insets=new Insets(0,0,0,12);
 
         JLabel idLabel = new JLabel("Department ID:");
         idLabel.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        row.add(idLabel, c);
+        row.add(idLabel);
 
-        c.gridx = 1;
-        c.weightx = 0.0;
-        c.fill = GridBagConstraints.NONE;
         idField.setFont(new Font("Segoe UI", Font.PLAIN, 15));
         idField.setPreferredSize(new Dimension(120, 36));
         idField.setMinimumSize(new Dimension(120, 36));
@@ -215,47 +206,33 @@ public class DepartmentManagementPanel extends JPanel {
         idField.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(0x9CB3C4)),
                 BorderFactory.createEmptyBorder(4, 8, 4, 8)));
-        row.add(idField, c);
+        row.add(idField);
 
-        c.gridx = 2;
-        c.weightx = 0.0;
-        c.insets = new Insets(0, 8, 0, 8);
         JLabel nameLabel = new JLabel("Department Name:");
         nameLabel.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        row.add(nameLabel, c);
+        row.add(nameLabel);
 
-        c.gridx = 3;
-        c.insets = new Insets(0, 0, 0, 12);
-        c.weightx = 1.0;
-        c.fill = GridBagConstraints.HORIZONTAL;
         nameField.setFont(new Font("Segoe UI",Font.PLAIN,15));
-        nameField.setPreferredSize(new Dimension(240, 36));
-        nameField.setMinimumSize(new Dimension(220, 36));
+        nameField.setPreferredSize(new Dimension(200, 36));
+        nameField.setMinimumSize(new Dimension(200, 36));
         nameField.setBackground(Color.WHITE);
         nameField.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(0x9CB3C4)),
                 BorderFactory.createEmptyBorder(4, 8, 4, 8)));
-        
-        row.add(nameField, c);
-        c.gridx = 4;
-        c.weightx = 0.0;
-        c.fill = GridBagConstraints.NONE;
-        c.insets = new Insets(0,2,0,10);
+        row.add(nameField);
 
         JButton add = actionButton("Add", IconType.PLUS, GREEN, Color.WHITE, 18);
         add.setPreferredSize(new Dimension(96, 42));
 
         add.addActionListener(event -> addDepartment());
-        row.add(add,c);
-        c.gridx = 5;
-        c.insets = new Insets(0,2,0,0);
+        row.add(add);
 
         JButton delete = actionButton("Delete", IconType.TRASH,
                 new Color(0xF1EFE8), new Color(0x222222), 18);
         delete.setPreferredSize(new Dimension(112, 42));
 
         delete.addActionListener(event -> deleteDepartment());
-        row.add(delete,c);
+        row.add(delete);
         return row;
     }
 

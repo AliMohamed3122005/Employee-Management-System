@@ -23,11 +23,11 @@ public class  PartTimeEmployee extends Employee
 
     //setters
     public void setHourlyRate(double hourlyRate){
-        if (hourlyrate<=0)throw new IllegalArgumentException("hourly rate must be more than 0");
+        if (hourlyRate<=0)throw new IllegalArgumentException("hourly rate must be more than 0");
         this.hourlyrate = hourlyRate;
     }
     public void sethoursWorked(double hoursWorked){
-        if  (hoursworked<0)throw new IllegalArgumentException("hoursWorked musn't be negative");
+        if  (hoursWorked<0)throw new IllegalArgumentException("hoursWorked musn't be negative");
         this.hoursworked = hoursWorked;
     }
 

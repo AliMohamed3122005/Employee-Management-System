@@ -4,4 +4,126 @@ Part-Time,102,22,Sara Ahmed,HR01,Assistant,100.0|40.0
 Full-Time,103,28,Omar Hassan,FIN01,Accountant,11000.0|1000.0
 Part-Time,104,24,Mariam Ali,MKT01,Marketing Specialist,80.0|35.0
 Full-Time,9921,40,lol,MKT01,Guard,20.0|0.0
+Full-Time,20001,20,Adam Ali,IT01,Software Developer,6500.0|0.0
+Part-Time,20002,21,Lina Ali,HR01,HR Specialist,80.0|18.0
+Full-Time,20003,22,Youssef Ali,FIN01,Accountant,7200.0|500.0
+Part-Time,20004,23,Maya Ali,MKT01,Marketing Coordinator,90.0|30.0
+Full-Time,20005,24,Omar Ali,CCE,Support Agent,7900.0|1000.0
+Part-Time,20006,25,Nour Ali,SD01,Sales Representative,100.0|42.0
+Full-Time,20007,26,Ziad Ali,CS01,Operations Analyst,8600.0|0.0
+Part-Time,20008,27,Salma Ali,SAL01,Quality Engineer,110.0|18.0
+Full-Time,20009,28,Karim Ali,OPS01,Product Assistant,9300.0|500.0
+Part-Time,20010,29,Farah Ali,ENG01,Office Administrator,120.0|30.0
+Full-Time,20011,30,Hassan Ali,QA01,Software Developer,10000.0|1000.0
+Part-Time,20012,31,Jana Ali,PM01,HR Specialist,130.0|42.0
+Full-Time,20013,32,Adam Hassan,LEG01,Accountant,10700.0|0.0
+Part-Time,20014,33,Lina Hassan,RND01,Marketing Coordinator,140.0|18.0
+Full-Time,20015,34,Youssef Hassan,ADM01,Support Agent,11400.0|500.0
+Part-Time,20016,35,Maya Hassan,IT01,Sales Representative,75.0|30.0
+Full-Time,20017,36,Omar Hassan,HR01,Operations Analyst,12100.0|1000.0
+Part-Time,20018,37,Nour Hassan,FIN01,Quality Engineer,85.0|42.0
+Full-Time,20019,38,Ziad Hassan,MKT01,Product Assistant,12800.0|0.0
+Part-Time,20020,39,Salma Hassan,CCE,Office Administrator,95.0|18.0
+Full-Time,20021,40,Karim Hassan,SD01,Software Developer,6500.0|500.0
+Part-Time,20022,41,Farah Hassan,CS01,HR Specialist,105.0|30.0
+Full-Time,20023,42,Hassan Hassan,SAL01,Accountant,7200.0|1000.0
+Part-Time,20024,43,Jana Hassan,OPS01,Marketing Coordinator,115.0|42.0
+Full-Time,20025,44,Adam Mahmoud,ENG01,Support Agent,7900.0|0.0
+Part-Time,20026,45,Lina Mahmoud,QA01,Sales Representative,125.0|18.0
+Full-Time,20027,46,Youssef Mahmoud,PM01,Operations Analyst,8600.0|500.0
+Part-Time,20028,47,Maya Mahmoud,LEG01,Quality Engineer,135.0|30.0
+Full-Time,20029,48,Omar Mahmoud,RND01,Product Assistant,9300.0|1000.0
+Part-Time,20030,49,Nour Mahmoud,ADM01,Office Administrator,145.0|42.0
+Full-Time,20031,50,Ziad Mahmoud,IT01,Software Developer,10000.0|0.0
+Part-Time,20032,51,Salma Mahmoud,HR01,HR Specialist,80.0|18.0
+Full-Time,20033,52,Karim Mahmoud,FIN01,Accountant,10700.0|500.0
+Part-Time,20034,53,Farah Mahmoud,MKT01,Marketing Coordinator,90.0|30.0
+Full-Time,20035,54,Hassan Mahmoud,CCE,Support Agent,11400.0|1000.0
+Part-Time,20036,55,Jana Mahmoud,SD01,Sales Representative,100.0|42.0
+Full-Time,20037,56,Adam Ibrahim,CS01,Operations Analyst,12100.0|0.0
+Part-Time,20038,57,Lina Ibrahim,SAL01,Quality Engineer,110.0|18.0
+Full-Time,20039,58,Youssef Ibrahim,OPS01,Product Assistant,12800.0|500.0
+Part-Time,20040,59,Maya Ibrahim,ENG01,Office Administrator,120.0|30.0
+Full-Time,20041,20,Omar Ibrahim,QA01,Software Developer,6500.0|1000.0
+Part-Time,20042,21,Nour Ibrahim,PM01,HR Specialist,130.0|42.0
+Full-Time,20043,22,Ziad Ibrahim,LEG01,Accountant,7200.0|0.0
+Part-Time,20044,23,Salma Ibrahim,RND01,Marketing Coordinator,140.0|18.0
+Full-Time,20045,24,Karim Ibrahim,ADM01,Support Agent,7900.0|500.0
+Part-Time,20046,25,Farah Ibrahim,IT01,Sales Representative,75.0|30.0
+Full-Time,20047,26,Hassan Ibrahim,HR01,Operations Analyst,8600.0|1000.0
+Part-Time,20048,27,Jana Ibrahim,FIN01,Quality Engineer,85.0|42.0
+Full-Time,20049,28,Adam Nabil,MKT01,Product Assistant,9300.0|0.0
+Part-Time,20050,29,Lina Nabil,CCE,Office Administrator,95.0|18.0
+Full-Time,20051,30,Youssef Nabil,SD01,Software Developer,10000.0|500.0
+Part-Time,20052,31,Maya Nabil,CS01,HR Specialist,105.0|30.0
+Full-Time,20053,32,Omar Nabil,SAL01,Accountant,10700.0|1000.0
+Part-Time,20054,33,Nour Nabil,OPS01,Marketing Coordinator,115.0|42.0
+Full-Time,20055,34,Ziad Nabil,ENG01,Support Agent,11400.0|0.0
+Part-Time,20056,35,Salma Nabil,QA01,Sales Representative,125.0|18.0
+Full-Time,20057,36,Karim Nabil,PM01,Operations Analyst,12100.0|500.0
+Part-Time,20058,37,Farah Nabil,LEG01,Quality Engineer,135.0|30.0
+Full-Time,20059,38,Hassan Nabil,RND01,Product Assistant,12800.0|1000.0
+Part-Time,20060,39,Jana Nabil,ADM01,Office Administrator,145.0|42.0
+Full-Time,20061,40,Adam Kamel,IT01,Software Developer,6500.0|0.0
+Part-Time,20062,41,Lina Kamel,HR01,HR Specialist,80.0|18.0
+Full-Time,20063,42,Youssef Kamel,FIN01,Accountant,7200.0|500.0
+Part-Time,20064,43,Maya Kamel,MKT01,Marketing Coordinator,90.0|30.0
+Full-Time,20065,44,Omar Kamel,CCE,Support Agent,7900.0|1000.0
+Part-Time,20066,45,Nour Kamel,SD01,Sales Representative,100.0|42.0
+Full-Time,20067,46,Ziad Kamel,CS01,Operations Analyst,8600.0|0.0
+Part-Time,20068,47,Salma Kamel,SAL01,Quality Engineer,110.0|18.0
+Full-Time,20069,48,Karim Kamel,OPS01,Product Assistant,9300.0|500.0
+Part-Time,20070,49,Farah Kamel,ENG01,Office Administrator,120.0|30.0
+Full-Time,20071,50,Hassan Kamel,QA01,Software Developer,10000.0|1000.0
+Part-Time,20072,51,Jana Kamel,PM01,HR Specialist,130.0|42.0
+Full-Time,20073,52,Adam Sami,LEG01,Accountant,10700.0|0.0
+Part-Time,20074,53,Lina Sami,RND01,Marketing Coordinator,140.0|18.0
+Full-Time,20075,54,Youssef Sami,ADM01,Support Agent,11400.0|500.0
+Part-Time,20076,55,Maya Sami,IT01,Sales Representative,75.0|30.0
+Full-Time,20077,56,Omar Sami,HR01,Operations Analyst,12100.0|1000.0
+Part-Time,20078,57,Nour Sami,FIN01,Quality Engineer,85.0|42.0
+Full-Time,20079,58,Ziad Sami,MKT01,Product Assistant,12800.0|0.0
+Part-Time,20080,59,Salma Sami,CCE,Office Administrator,95.0|18.0
+Full-Time,20081,20,Karim Sami,SD01,Software Developer,6500.0|500.0
+Part-Time,20082,21,Farah Sami,CS01,HR Specialist,105.0|30.0
+Full-Time,20083,22,Hassan Sami,SAL01,Accountant,7200.0|1000.0
+Part-Time,20084,23,Jana Sami,OPS01,Marketing Coordinator,115.0|42.0
+Full-Time,20085,24,Adam Fouad,ENG01,Support Agent,7900.0|0.0
+Part-Time,20086,25,Lina Fouad,QA01,Sales Representative,125.0|18.0
+Full-Time,20087,26,Youssef Fouad,PM01,Operations Analyst,8600.0|500.0
+Part-Time,20088,27,Maya Fouad,LEG01,Quality Engineer,135.0|30.0
+Full-Time,20089,28,Omar Fouad,RND01,Product Assistant,9300.0|1000.0
+Part-Time,20090,29,Nour Fouad,ADM01,Office Administrator,145.0|42.0
+Full-Time,20091,30,Ziad Fouad,IT01,Software Developer,10000.0|0.0
+Part-Time,20092,31,Salma Fouad,HR01,HR Specialist,80.0|18.0
+Full-Time,20093,32,Karim Fouad,FIN01,Accountant,10700.0|500.0
+Part-Time,20094,33,Farah Fouad,MKT01,Marketing Coordinator,90.0|30.0
+Full-Time,20095,34,Hassan Fouad,CCE,Support Agent,11400.0|1000.0
+Part-Time,20096,35,Jana Fouad,SD01,Sales Representative,100.0|42.0
+Full-Time,20097,36,Adam Younis,CS01,Operations Analyst,12100.0|0.0
+Part-Time,20098,37,Lina Younis,SAL01,Quality Engineer,110.0|18.0
+Full-Time,20099,38,Youssef Younis,OPS01,Product Assistant,12800.0|500.0
+Part-Time,20100,39,Maya Younis,ENG01,Office Administrator,120.0|30.0
+Full-Time,20101,40,Omar Younis,QA01,Software Developer,6500.0|1000.0
+Part-Time,20102,41,Nour Younis,PM01,HR Specialist,130.0|42.0
+Full-Time,20103,42,Ziad Younis,LEG01,Accountant,7200.0|0.0
+Part-Time,20104,43,Salma Younis,RND01,Marketing Coordinator,140.0|18.0
+Full-Time,20105,44,Karim Younis,ADM01,Support Agent,7900.0|500.0
+Part-Time,20106,45,Farah Younis,IT01,Sales Representative,75.0|30.0
+Full-Time,20107,46,Hassan Younis,HR01,Operations Analyst,8600.0|1000.0
+Part-Time,20108,47,Jana Younis,FIN01,Quality Engineer,85.0|42.0
+Full-Time,20109,48,Adam Adel,MKT01,Product Assistant,9300.0|0.0
+Part-Time,20110,49,Lina Adel,CCE,Office Administrator,95.0|18.0
+Full-Time,20111,50,Youssef Adel,SD01,Software Developer,10000.0|500.0
+Part-Time,20112,51,Maya Adel,CS01,HR Specialist,105.0|30.0
+Full-Time,20113,52,Omar Adel,SAL01,Accountant,10700.0|1000.0
+Part-Time,20114,53,Nour Adel,OPS01,Marketing Coordinator,115.0|42.0
+Full-Time,20115,54,Ziad Adel,ENG01,Support Agent,11400.0|0.0
+Part-Time,20116,55,Salma Adel,QA01,Sales Representative,125.0|18.0
+Full-Time,20117,56,Karim Adel,PM01,Operations Analyst,12100.0|500.0
+Part-Time,20118,57,Farah Adel,LEG01,Quality Engineer,135.0|30.0
+Full-Time,20119,58,Hassan Adel,RND01,Product Assistant,12800.0|1000.0
+Part-Time,20120,59,Jana Adel,ADM01,Office Administrator,145.0|42.0
+Part-Time,23,70,keda,MKT01,guard,43.0|4.0
+Full-Time,1111,25,Seif,IT01,CEO,50000.0|20000.0
 Part-Time,10512,45,Yehia,FIN01,CMO,5.0|10.0

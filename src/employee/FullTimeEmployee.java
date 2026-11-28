@@ -25,7 +25,7 @@ public class FullTimeEmployee extends Employee
         this.salary = salary;
     }
     public void setbonus(double bonus){
-        if (Bounus<0) throw new IllegalArgumentException("Bounus musn't be negative");
+        if (bonus<0) throw new IllegalArgumentException("Bounus musn't be negative");
         this.Bounus=bonus;
     }
 

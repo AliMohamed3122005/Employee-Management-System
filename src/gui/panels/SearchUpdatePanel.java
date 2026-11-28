@@ -26,7 +26,7 @@ public class SearchUpdatePanel extends JPanel {
     private final List<Employee> searchResults = new ArrayList<>();
 
     private final JComboBox<String> searchType =
-            new JComboBox<>(new String[]{"ID", "Name"});
+            new JComboBox<>(new String[]{"ID", "Name", "Department"});
     private final JTextField searchField = new JTextField(18);
 
     private final DefaultTableModel tableModel = new DefaultTableModel(
@@ -53,6 +53,7 @@ public class SearchUpdatePanel extends JPanel {
     private final JPanel paymentFields = new JPanel(new BorderLayout());
 
     private final JButton updateButton = new JButton("Update");
+    private final JButton deleteButton = new JButton("Delete Employee");
     private Employee selectedEmployee;
 
     public SearchUpdatePanel(EmployeeManager employeeManager,
@@ -157,9 +158,55 @@ public class SearchUpdatePanel extends JPanel {
             }
         });
 
+        deleteButton.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        deleteButton.setBackground(new Color(0xF1EFE8));
+        deleteButton.setForeground(new Color(0x222222));
+        deleteButton.setFocusPainted(false);
+        deleteButton.addActionListener(event -> deleteSelectedEmployee());
+
+        JPanel actions = new JPanel(new GridLayout(1, 2, 10, 0));
+        actions.setOpaque(false);
+        actions.add(deleteButton);
+        actions.add(updateButton);
+
         editor.add(fields, BorderLayout.CENTER);
-        editor.add(updateButton, BorderLayout.SOUTH);
+        editor.add(actions, BorderLayout.SOUTH);
         return editor;
+    }
+
+    private void deleteSelectedEmployee() {
+        if (selectedEmployee == null) {
+            showMessage("Select an employee from the results first.",
+                    "No employee selected", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        int employeeId = selectedEmployee.getEmployeeID();
+        String employeeName = selectedEmployee.getFullname();
+        int answer = JOptionPane.showConfirmDialog(this,
+                "Delete " + employeeName + " (ID " + employeeId + ")?",
+                "Confirm deletion", JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE);
+        if (answer != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        try {
+            if (employeeManager.deleteEmployee(employeeId)) {
+                int selectedRow = resultsTable.getSelectedRow();
+                if (selectedRow >= 0) {
+                    int modelRow = resultsTable.convertRowIndexToModel(selectedRow);
+                    tableModel.removeRow(modelRow);
+                    searchResults.remove(modelRow);
+                }
+                clearEditor();
+                showMessage("Employee deleted.",
+                        "Success", JOptionPane.INFORMATION_MESSAGE);
+            }
+        } catch (RuntimeException exception) {
+            showMessage(exception.getMessage(),
+                    "Delete failed", JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     private JPanel createFullTimeFields() {
@@ -204,10 +251,11 @@ public class SearchUpdatePanel extends JPanel {
     private void searchEmployees() {
         String query = searchField.getText().trim();
         boolean searchById = "ID".equals(searchType.getSelectedItem());
+        boolean searchByDepartment = "Department".equals(searchType.getSelectedItem());
         int wantedId = -1;
 
         if (query.isEmpty()) {
-            showMessage("Enter an ID or name to search.",
+            showMessage("Enter an ID, name, or department to search.",
                     "Search required", JOptionPane.ERROR_MESSAGE);
             return;
         }
@@ -237,6 +285,10 @@ public class SearchUpdatePanel extends JPanel {
                 if (employee.getEmployeeID() == wantedId) {
                     matches = true;
                 }
+            } else if (searchByDepartment) {
+                Department department = employee.getDepartment();
+                matches = department != null
+                        && department.getDepartmentName().equalsIgnoreCase(query);
             } else if (employee.getFullname().equalsIgnoreCase(query)) {
                 matches = true;
             }
@@ -345,8 +397,13 @@ public class SearchUpdatePanel extends JPanel {
 
             int oldId = selectedEmployee.getEmployeeID();
             if (employeeManager.updateEmployee(oldId, updated)) {
-                searchField.setText(searchById()
-                        ? String.valueOf(newId) : name);
+                if (searchById()) {
+                    searchField.setText(String.valueOf(newId));
+                } else if ("Department".equals(searchType.getSelectedItem())) {
+                    searchField.setText(department.getDepartmentName());
+                } else {
+                    searchField.setText(name);
+                }
                 clearEditor();
                 searchEmployees();
                 showMessage("Employee updated.",
@@ -388,6 +445,7 @@ public class SearchUpdatePanel extends JPanel {
         hourlyRateField.setEnabled(enabled);
         hoursWorkedField.setEnabled(enabled);
         updateButton.setEnabled(enabled);
+        deleteButton.setEnabled(enabled);
     }
 
     private void clearEditor() {

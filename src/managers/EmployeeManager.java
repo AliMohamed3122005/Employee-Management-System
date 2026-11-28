@@ -50,8 +50,8 @@ public class EmployeeManager
             throw new IllegalArgumentException("the employee age can't be lower than 18");
         if(E.getFullname()==null || E.getFullname().isBlank())
             throw new IllegalArgumentException("there must be a name");
-        if(E.getPostion()==null)
-            throw new IllegalArgumentException("the position can't be null");
+        if(E.getPostion()==null || E.getPostion().isBlank())
+            throw new IllegalArgumentException("the position can't be empty");
         if(E instanceof FullTimeEmployee)
         {   
             FullTimeEmployee F = (FullTimeEmployee)E;
@@ -87,8 +87,8 @@ public class EmployeeManager
             throw new IllegalArgumentException("the employee age can't be lower than 18");
         if(updated.getFullname()==null || updated.getFullname().isBlank())
             throw new IllegalArgumentException("there must be a name");
-        if(updated.getPostion()==null)
-            throw new IllegalArgumentException("the position can't be null");
+        if(updated.getPostion()==null || updated.getPostion().isBlank())
+            throw new IllegalArgumentException("the position can't be empty");
         if(updated instanceof FullTimeEmployee)
         {   
             FullTimeEmployee F = (FullTimeEmployee)updated;

@@ -28,7 +28,6 @@ public class Department
         this.departmentName = departmentName.trim().toUpperCase();
     }
 
-
         public String getDepartmentId() {
         return departmentId;
     }
@@ -36,6 +35,4 @@ public class Department
     public String getDepartmentName() {
         return departmentName;
     }
-
-
 }

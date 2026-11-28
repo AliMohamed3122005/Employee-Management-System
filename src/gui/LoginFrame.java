@@ -151,8 +151,17 @@ class LoginFrame extends JFrame
         }
 
         EmployeeManager employeeManager = new EmployeeManager();
-        employeeManager.loadFromFile();
-        DepartmentManager departmentManager = new DepartmentManager();
+        DepartmentManager departmentManager;
+        try {
+            employeeManager.loadFromFile();
+            departmentManager = new DepartmentManager(employeeManager);
+        } catch (RuntimeException exception) {
+            JOptionPane.showMessageDialog(this,
+                    "Saved data could not be loaded. Check the CSV files and permissions.\n"
+                            + exception.getMessage(),
+                    "Data file error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
 
         dispose();                                                         // close the login window
         new MainDashboardFrame(employeeManager, departmentManager).setVisible(true);

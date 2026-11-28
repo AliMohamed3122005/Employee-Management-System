@@ -1,6 +1,5 @@
 package employee;
 import department.Department;
-import managers.EmployeeManager;
 public abstract class Employee{
     protected int employeeID;
     protected int age;
@@ -8,18 +7,18 @@ public abstract class Employee{
     protected Department department;
     protected String postion;
 
-    EmployeeManager E = new EmployeeManager();
-    
     public Employee( int id, String name, int age, Department dept, String pos )
-    {   if (id<=0 ||!E.isIdUnique(id))throw new IllegalArgumentException("the id already exists or the id is not given");
+    {   if (id<=0)throw new IllegalArgumentException("the id must be greater than zero");
         this.employeeID=id;
-        if (name==null)   throw new IllegalArgumentException("there must be a name");
+        if (name==null || name.isBlank())
+            throw new IllegalArgumentException("there must be a name");
         this.fullname=name;
         if (age<18) throw new IllegalArgumentException("the employee age can't be lower than 18");
         this.age=age;
         if  (dept==null) throw new IllegalArgumentException("the department can't be null");
         this.department=dept;
-        if  (pos==null) throw new IllegalArgumentException("the position can't be null");
+        if (pos==null || pos.isBlank())
+            throw new IllegalArgumentException("the position can't be empty");
         this.postion=pos;
     }
     //getters
@@ -45,7 +44,8 @@ public abstract class Employee{
         this.department=dept;
     }
     public void setPostion(String postion)
-    {   if (postion==null) throw new IllegalArgumentException("the postion can't be null");
+    {   if (postion==null || postion.isBlank())
+            throw new IllegalArgumentException("the position can't be empty");
         this.postion=postion;
     }
 

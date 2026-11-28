@@ -3,6 +3,7 @@ package managers;
 import java.util.List;
 import java.util.ArrayList;
 import department.Department;
+import employee.Employee;
 import managers.FileHandler;
 
 public class DepartmentManager
@@ -12,10 +13,23 @@ public class DepartmentManager
     private EmployeeManager employeeManager;
 
     public DepartmentManager(){
+        this(loadEmployees());
+    }
+
+    public DepartmentManager(EmployeeManager employeeManager){
+        if (employeeManager == null) {
+            throw new IllegalArgumentException("EmployeeManager cannot be null");
+        }
         departments = new ArrayList<>();
         fileHandler = new FileHandler();
-        employeeManager = new EmployeeManager();
+        this.employeeManager = employeeManager;
         loadFromFile();
+    }
+
+    private static EmployeeManager loadEmployees(){
+        EmployeeManager manager = new EmployeeManager();
+        manager.loadFromFile();
+        return manager;
     }
 
     public void loadFromFile() {
@@ -114,7 +128,15 @@ public class DepartmentManager
             return false;
         }
 
-        employeeManager.unassignEmployees(departmentToDelete);
+        for (Employee employee : employeeManager.getAllEmployees()) {
+            Department employeeDepartment = employee.getDepartment();
+            if (employeeDepartment != null
+                    && employeeDepartment.getDepartmentId().equalsIgnoreCase(normalizedId)) {
+                throw new IllegalStateException(
+                        "Cannot delete a department while employees are assigned to it.");
+            }
+        }
+
         departments.remove(departmentToDelete);
         saveToFile();
         return true;
