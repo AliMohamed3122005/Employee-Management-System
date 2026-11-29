@@ -4,8 +4,6 @@ import javax.swing.*;
 import javax.swing.plaf.basic.BasicInternalFrameTitlePane.TitlePaneLayout;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.List;
 
 import employee.Employee;
@@ -68,20 +66,7 @@ public class ViewEmployeePanel extends JPanel
         Title.setFont(new Font("Segoe UI", Font.BOLD, 27));
         Title.setForeground(Green);
         
-        JButton Refresh = new JButton("Refresh");
-        Refresh.setFont(new Font("Segoe UI", Font.BOLD, 15));
-        Refresh.setBackground(Green);
-        Refresh.setBackground(Color.WHITE);
-        Refresh.setFocusPainted(false);
-        Refresh.addActionListener(new ActionListener() {
-            @Override 
-            public void actionPerformed(ActionEvent event)
-            {
-                RefreshTable();
-            }
-        });
         Header.add(Title,BorderLayout.WEST);
-        Header.add(Refresh,BorderLayout.EAST);
 
         return Header;
     }

@@ -1,0 +1,365 @@
+<mxfile host="app.diagrams.net" agent="Codex">
+  <diagram id="ems-backend-models" name="Backend and Models">
+    <mxGraphModel dx="3671" dy="1597" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3100" pageHeight="2200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="edge1" edge="1" parent="1" source="EmployeeManager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;strokeColor=#64748B;" target="FileHandler" value="persists employee data">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="430" />
+              <mxPoint x="2375" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="DepartmentManager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#475569;strokeWidth=2;" target="EmployeeManager" value="uses employee data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="DepartmentManager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;strokeColor=#64748B;" target="FileHandler" value="persists department data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="EmployeeManager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#475569;strokeWidth=2;" target="Employee" value="manages 0..*">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="1210" />
+              <mxPoint x="1125" y="1210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="DepartmentManager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#475569;strokeWidth=2;" target="Department" value="manages 0..*">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1375" y="1120" />
+              <mxPoint x="2675" y="1120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" edge="1" parent="1" source="FileHandler" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;strokeColor=#64748B;" target="Employee" value="reads / writes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2050" y="1170" />
+              <mxPoint x="1125" y="1170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge7" edge="1" parent="1" source="FileHandler" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;strokeColor=#64748B;" target="Department" value="reads / writes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge8" edge="1" parent="1" source="Employee" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#475569;strokeWidth=2;" target="Department" value="0..* employees; 1 department">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1450" y="1940" />
+              <mxPoint x="2675" y="1940" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge9" edge="1" parent="1" source="FullTimeEmployee" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;strokeWidth=2;strokeColor=#344054;" target="Employee" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge10" edge="1" parent="1" source="PartTimeEmployee" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;strokeWidth=2;strokeColor=#344054;" target="Employee" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AuthService" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#5752A2;strokeColor=#403B82;swimlaneFillColor=#FFFFFF;" value="AuthService" vertex="1">
+          <mxGeometry height="166" width="560" x="2440" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="AuthService_a1" parent="AuthService" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="- validUsername: String" vertex="1">
+          <mxGeometry height="25" width="560" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="AuthService_a2" parent="AuthService" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="- validPassword: String" vertex="1">
+          <mxGeometry height="25" width="560" y="67" as="geometry" />
+        </mxCell>
+        <mxCell id="AuthService_divider" parent="AuthService" style="line;strokeColor=#CBD5E1;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry width="560" y="97" as="geometry" />
+        </mxCell>
+        <mxCell id="AuthService_m1" parent="AuthService" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ AuthService()" vertex="1">
+          <mxGeometry height="25" width="560" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="AuthService_m2" parent="AuthService" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ login(username: String, password: String): boolean" vertex="1">
+          <mxGeometry height="25" width="560" y="127" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeManager" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#315D83;strokeColor=#244765;swimlaneFillColor=#FFFFFF;" value="EmployeeManager" vertex="1">
+          <mxGeometry height="491" width="760" x="80" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeManager_a1" parent="EmployeeManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="- employees: List&lt;Employee&gt;" vertex="1">
+          <mxGeometry height="25" width="760" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeManager_a2" parent="EmployeeManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="- fileHandler: FileHandler" vertex="1">
+          <mxGeometry height="25" width="760" y="67" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeManager_divider" parent="EmployeeManager" style="line;strokeColor=#CBD5E1;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry width="760" y="97" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeManager_m1" parent="EmployeeManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="# getEmployees(): List&lt;Employee&gt;" vertex="1">
+          <mxGeometry height="25" width="760" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeManager_m2" parent="EmployeeManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="# getFileHandler(): FileHandler" vertex="1">
+          <mxGeometry height="25" width="760" y="127" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeManager_m3" parent="EmployeeManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ saveToFile(): void" vertex="1">
+          <mxGeometry height="25" width="760" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeManager_m4" parent="EmployeeManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ loadFromFile(): void" vertex="1">
+          <mxGeometry height="25" width="760" y="177" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeManager_m5" parent="EmployeeManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ addEmployee(employee: Employee): boolean" vertex="1">
+          <mxGeometry height="25" width="760" y="202" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeManager_m6" parent="EmployeeManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ updateEmployee(id: int, updated: Employee): boolean" vertex="1">
+          <mxGeometry height="25" width="760" y="227" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeManager_m7" parent="EmployeeManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ deleteEmployee(id: int): boolean" vertex="1">
+          <mxGeometry height="25" width="760" y="252" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeManager_m8" parent="EmployeeManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ searchByID(id: int): Employee" vertex="1">
+          <mxGeometry height="25" width="760" y="277" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeManager_m9" parent="EmployeeManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ searchByName(name: String): List&lt;Employee&gt;" vertex="1">
+          <mxGeometry height="25" width="760" y="302" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeManager_m10" parent="EmployeeManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ isIdUnique(id: int): boolean" vertex="1">
+          <mxGeometry height="25" width="760" y="327" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeManager_m11" parent="EmployeeManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ filterByDepartment(dept: String): List&lt;Employee&gt;" vertex="1">
+          <mxGeometry height="25" width="760" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeManager_m12" parent="EmployeeManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ getAllEmployees(): List&lt;Employee&gt;" vertex="1">
+          <mxGeometry height="25" width="760" y="377" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeManager_m13" parent="EmployeeManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ unassignEmployees(dept: Department): void" vertex="1">
+          <mxGeometry height="25" width="760" y="402" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeManager_m14" parent="EmployeeManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ isIdUnique(newId: int, ignoredIndex: int): boolean" vertex="1">
+          <mxGeometry height="25" width="760" y="427" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeManager_m15" parent="EmployeeManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ searchINXByID(id: int): int" vertex="1">
+          <mxGeometry height="25" width="760" y="452" as="geometry" />
+        </mxCell>
+        <mxCell id="DepartmentManager" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#315D83;strokeColor=#244765;swimlaneFillColor=#FFFFFF;" value="DepartmentManager" vertex="1">
+          <mxGeometry height="391" width="650" x="1050" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="DepartmentManager_a1" parent="DepartmentManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="- departments: List&lt;Department&gt;" vertex="1">
+          <mxGeometry height="25" width="650" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="DepartmentManager_a2" parent="DepartmentManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="- fileHandler: FileHandler" vertex="1">
+          <mxGeometry height="25" width="650" y="67" as="geometry" />
+        </mxCell>
+        <mxCell id="DepartmentManager_a3" parent="DepartmentManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="- employeeManager: EmployeeManager" vertex="1">
+          <mxGeometry height="25" width="650" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="DepartmentManager_divider" parent="DepartmentManager" style="line;strokeColor=#CBD5E1;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry width="650" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="DepartmentManager_m1" parent="DepartmentManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ DepartmentManager()" vertex="1">
+          <mxGeometry height="25" width="650" y="127" as="geometry" />
+        </mxCell>
+        <mxCell id="DepartmentManager_m2" parent="DepartmentManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ DepartmentManager(employeeManager: EmployeeManager)" vertex="1">
+          <mxGeometry height="25" width="650" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="DepartmentManager_m3" parent="DepartmentManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="- {static} loadEmployees(): EmployeeManager" vertex="1">
+          <mxGeometry height="25" width="650" y="177" as="geometry" />
+        </mxCell>
+        <mxCell id="DepartmentManager_m4" parent="DepartmentManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ loadFromFile(): void" vertex="1">
+          <mxGeometry height="25" width="650" y="202" as="geometry" />
+        </mxCell>
+        <mxCell id="DepartmentManager_m5" parent="DepartmentManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ saveToFile(): void" vertex="1">
+          <mxGeometry height="25" width="650" y="227" as="geometry" />
+        </mxCell>
+        <mxCell id="DepartmentManager_m6" parent="DepartmentManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ isIdUnique(id: String): boolean" vertex="1">
+          <mxGeometry height="25" width="650" y="252" as="geometry" />
+        </mxCell>
+        <mxCell id="DepartmentManager_m7" parent="DepartmentManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ isNameUnique(name: String): boolean" vertex="1">
+          <mxGeometry height="25" width="650" y="277" as="geometry" />
+        </mxCell>
+        <mxCell id="DepartmentManager_m8" parent="DepartmentManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ addDepartment(department: Department): boolean" vertex="1">
+          <mxGeometry height="25" width="650" y="302" as="geometry" />
+        </mxCell>
+        <mxCell id="DepartmentManager_m9" parent="DepartmentManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ deleteDepartment(id: String): boolean" vertex="1">
+          <mxGeometry height="25" width="650" y="327" as="geometry" />
+        </mxCell>
+        <mxCell id="DepartmentManager_m10" parent="DepartmentManager" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ getAllDepartments(): List&lt;Department&gt;" vertex="1">
+          <mxGeometry height="25" width="650" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="FileHandler" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#315D83;strokeColor=#244765;swimlaneFillColor=#FFFFFF;" value="FileHandler" vertex="1">
+          <mxGeometry height="266" width="850" x="1950" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="FileHandler_a1" parent="FileHandler" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="- employeeFilePath: String" vertex="1">
+          <mxGeometry height="25" width="850" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="FileHandler_a2" parent="FileHandler" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="- departmentFilePath: String" vertex="1">
+          <mxGeometry height="25" width="850" y="67" as="geometry" />
+        </mxCell>
+        <mxCell id="FileHandler_divider" parent="FileHandler" style="line;strokeColor=#CBD5E1;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry width="850" y="97" as="geometry" />
+        </mxCell>
+        <mxCell id="FileHandler_m1" parent="FileHandler" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ getEmployeeFilePath(): String" vertex="1">
+          <mxGeometry height="25" width="850" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="FileHandler_m2" parent="FileHandler" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ getDepartmentFilePath(): String" vertex="1">
+          <mxGeometry height="25" width="850" y="127" as="geometry" />
+        </mxCell>
+        <mxCell id="FileHandler_m3" parent="FileHandler" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="# saveEmployees(employees: List&lt;Employee&gt;): void" vertex="1">
+          <mxGeometry height="25" width="850" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="FileHandler_m4" parent="FileHandler" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="# loadEmployees(): List&lt;Employee&gt;" vertex="1">
+          <mxGeometry height="25" width="850" y="177" as="geometry" />
+        </mxCell>
+        <mxCell id="FileHandler_m5" parent="FileHandler" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="# saveDepartments(departments: List&lt;Department&gt;): void" vertex="1">
+          <mxGeometry height="25" width="850" y="202" as="geometry" />
+        </mxCell>
+        <mxCell id="FileHandler_m6" parent="FileHandler" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="# loadDepartments(): List&lt;Department&gt;" vertex="1">
+          <mxGeometry height="25" width="850" y="227" as="geometry" />
+        </mxCell>
+        <mxCell id="FullTimeEmployee" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#B7791F;strokeColor=#8D5A14;swimlaneFillColor=#FFFFFF;" value="FullTimeEmployee" vertex="1">
+          <mxGeometry height="291" width="620" x="80" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="FullTimeEmployee_a1" parent="FullTimeEmployee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="- salary: double" vertex="1">
+          <mxGeometry height="25" width="620" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="FullTimeEmployee_a2" parent="FullTimeEmployee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="- Bounus: double" vertex="1">
+          <mxGeometry height="25" width="620" y="67" as="geometry" />
+        </mxCell>
+        <mxCell id="FullTimeEmployee_divider" parent="FullTimeEmployee" style="line;strokeColor=#CBD5E1;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry width="620" y="97" as="geometry" />
+        </mxCell>
+        <mxCell id="FullTimeEmployee_m1" parent="FullTimeEmployee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ FullTimeEmployee(...)" vertex="1">
+          <mxGeometry height="25" width="620" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="FullTimeEmployee_m2" parent="FullTimeEmployee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ getSalary(): double" vertex="1">
+          <mxGeometry height="25" width="620" y="127" as="geometry" />
+        </mxCell>
+        <mxCell id="FullTimeEmployee_m3" parent="FullTimeEmployee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ getBounus(): double" vertex="1">
+          <mxGeometry height="25" width="620" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="FullTimeEmployee_m4" parent="FullTimeEmployee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ getEmployeeType(): String" vertex="1">
+          <mxGeometry height="25" width="620" y="177" as="geometry" />
+        </mxCell>
+        <mxCell id="FullTimeEmployee_m5" parent="FullTimeEmployee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ setSalary(salary: double): void" vertex="1">
+          <mxGeometry height="25" width="620" y="202" as="geometry" />
+        </mxCell>
+        <mxCell id="FullTimeEmployee_m6" parent="FullTimeEmployee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ setbonus(bonus: double): void" vertex="1">
+          <mxGeometry height="25" width="620" y="227" as="geometry" />
+        </mxCell>
+        <mxCell id="FullTimeEmployee_m7" parent="FullTimeEmployee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ calculatesalary(): double" vertex="1">
+          <mxGeometry height="25" width="620" y="252" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#B7791F;strokeColor=#8D5A14;swimlaneFillColor=#FFFFFF;" value="&lt;&lt;abstract&gt;&gt; Employee" vertex="1">
+          <mxGeometry height="491" width="650" x="800" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_a1" parent="Employee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="# employeeID: int" vertex="1">
+          <mxGeometry height="25" width="650" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_a2" parent="Employee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="# age: int" vertex="1">
+          <mxGeometry height="25" width="650" y="67" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_a3" parent="Employee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="# fullname: String" vertex="1">
+          <mxGeometry height="25" width="650" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_a4" parent="Employee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="# department: Department" vertex="1">
+          <mxGeometry height="25" width="650" y="117" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_a5" parent="Employee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="# postion: String" vertex="1">
+          <mxGeometry height="25" width="650" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_divider" parent="Employee" style="line;strokeColor=#CBD5E1;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry width="650" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_m1" parent="Employee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ Employee(...)" vertex="1">
+          <mxGeometry height="25" width="650" y="177" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_m2" parent="Employee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ getEmployeeID(): int" vertex="1">
+          <mxGeometry height="25" width="650" y="202" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_m3" parent="Employee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ getAge(): int" vertex="1">
+          <mxGeometry height="25" width="650" y="227" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_m4" parent="Employee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ getFullname(): String" vertex="1">
+          <mxGeometry height="25" width="650" y="252" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_m5" parent="Employee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ getPostion(): String" vertex="1">
+          <mxGeometry height="25" width="650" y="277" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_m6" parent="Employee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ getDepartment(): Department" vertex="1">
+          <mxGeometry height="25" width="650" y="302" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_m7" parent="Employee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ setAge(age: int): void" vertex="1">
+          <mxGeometry height="25" width="650" y="327" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_m8" parent="Employee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ setDepartment(dept: Department): void" vertex="1">
+          <mxGeometry height="25" width="650" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_m9" parent="Employee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ setPostion(postion: String): void" vertex="1">
+          <mxGeometry height="25" width="650" y="377" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_m10" parent="Employee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ calculatesalary(): double {abstract}" vertex="1">
+          <mxGeometry height="25" width="650" y="402" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_m11" parent="Employee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ getEmployeeType(): String {abstract}" vertex="1">
+          <mxGeometry height="25" width="650" y="427" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_m12" parent="Employee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ toString(): String" vertex="1">
+          <mxGeometry height="25" width="650" y="452" as="geometry" />
+        </mxCell>
+        <mxCell id="PartTimeEmployee" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#B7791F;strokeColor=#8D5A14;swimlaneFillColor=#FFFFFF;" value="PartTimeEmployee" vertex="1">
+          <mxGeometry height="291" width="650" x="1550" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="PartTimeEmployee_a1" parent="PartTimeEmployee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="- hourlyrate: double" vertex="1">
+          <mxGeometry height="25" width="650" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="PartTimeEmployee_a2" parent="PartTimeEmployee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="- hoursworked: double" vertex="1">
+          <mxGeometry height="25" width="650" y="67" as="geometry" />
+        </mxCell>
+        <mxCell id="PartTimeEmployee_divider" parent="PartTimeEmployee" style="line;strokeColor=#CBD5E1;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry width="650" y="97" as="geometry" />
+        </mxCell>
+        <mxCell id="PartTimeEmployee_m1" parent="PartTimeEmployee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ PartTimeEmployee(...)" vertex="1">
+          <mxGeometry height="25" width="650" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="PartTimeEmployee_m2" parent="PartTimeEmployee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ getHourlyRate(): double" vertex="1">
+          <mxGeometry height="25" width="650" y="127" as="geometry" />
+        </mxCell>
+        <mxCell id="PartTimeEmployee_m3" parent="PartTimeEmployee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ getHoursWorked(): double" vertex="1">
+          <mxGeometry height="25" width="650" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="PartTimeEmployee_m4" parent="PartTimeEmployee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ getEmployeeType(): String" vertex="1">
+          <mxGeometry height="25" width="650" y="177" as="geometry" />
+        </mxCell>
+        <mxCell id="PartTimeEmployee_m5" parent="PartTimeEmployee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ setHourlyRate(hourlyRate: double): void" vertex="1">
+          <mxGeometry height="25" width="650" y="202" as="geometry" />
+        </mxCell>
+        <mxCell id="PartTimeEmployee_m6" parent="PartTimeEmployee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ sethoursWorked(hoursWorked: double): void" vertex="1">
+          <mxGeometry height="25" width="650" y="227" as="geometry" />
+        </mxCell>
+        <mxCell id="PartTimeEmployee_m7" parent="PartTimeEmployee" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ calculatesalary(): double" vertex="1">
+          <mxGeometry height="25" width="650" y="252" as="geometry" />
+        </mxCell>
+        <mxCell id="Department" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#B7791F;strokeColor=#8D5A14;swimlaneFillColor=#FFFFFF;" value="Department" vertex="1">
+          <mxGeometry height="241" width="650" x="2350" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="Department_a1" parent="Department" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="- departmentId: String" vertex="1">
+          <mxGeometry height="25" width="650" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="Department_a2" parent="Department" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="- departmentName: String" vertex="1">
+          <mxGeometry height="25" width="650" y="67" as="geometry" />
+        </mxCell>
+        <mxCell id="Department_divider" parent="Department" style="line;strokeColor=#CBD5E1;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry width="650" y="97" as="geometry" />
+        </mxCell>
+        <mxCell id="Department_m1" parent="Department" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ Department(departmentName: String, departmentId: String)" vertex="1">
+          <mxGeometry height="25" width="650" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="Department_m2" parent="Department" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ setDepartmentId(departmentId: String): void" vertex="1">
+          <mxGeometry height="25" width="650" y="127" as="geometry" />
+        </mxCell>
+        <mxCell id="Department_m3" parent="Department" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ setDepartmentName(departmentName: String): void" vertex="1">
+          <mxGeometry height="25" width="650" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="Department_m4" parent="Department" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ getDepartmentId(): String" vertex="1">
+          <mxGeometry height="25" width="650" y="177" as="geometry" />
+        </mxCell>
+        <mxCell id="Department_m5" parent="Department" style="text;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;fontSize=13;fontColor=#202124;" value="+ getDepartmentName(): String" vertex="1">
+          <mxGeometry height="25" width="650" y="202" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
