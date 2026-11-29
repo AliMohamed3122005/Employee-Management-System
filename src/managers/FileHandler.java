@@ -91,15 +91,7 @@ public class FileHandler
                         catch(NumberFormatException e){continue;}
                         String fullName = data[3].trim();
                         String departmentID = data[4].trim();
-                        Department employeeDepartment = null;
-                        for(Department dept : departments)
-                        {   
-                            if(dept.getDepartmentId().equals(departmentID))
-                            {
-                                employeeDepartment = dept;
-                                break;
-                            }
-                        }
+                        Department employeeDepartment = resolveDepartment(departments, departmentID);
                         String position = data[5].trim();
                         String []dataSalary = data[6].split("\\|",-1);
                         if(dataSalary.length != 2)
@@ -146,15 +138,7 @@ public class FileHandler
                         {continue;}
                         String fullName = data[3].trim();
                         String departmentID = data[4].trim();
-                        Department employeeDepartment = null;
-                        for(Department dept : departments)
-                        {
-                            if(dept.getDepartmentId().equals(departmentID))
-                            {
-                                employeeDepartment = dept;
-                                break;
-                            }
-                        }
+                        Department employeeDepartment = resolveDepartment(departments, departmentID);
                         String position = data[5].trim();
                         String []dataSalary = data[6].split("\\|",-1);
                         if(dataSalary.length != 2)
@@ -249,6 +233,26 @@ public class FileHandler
             {
                 throw new RuntimeException("Failed to load departments", e);
             }
+        }
+    }
+
+    // If the department id on the employee row no longer matches any loaded
+    // department, keep the employee instead of dropping the whole record:
+    // Employee requires a non-null department, so reconstruct a placeholder
+    // that preserves the original id rather than letting the row be skipped.
+    private Department resolveDepartment(List<Department> departments, String departmentID) {
+        for (Department dept : departments) {
+            if (dept.getDepartmentId().equals(departmentID)) {
+                return dept;
+            }
+        }
+        if (departmentID.isEmpty()) {
+            return new Department("UNASSIGNED", "UNASSIGNED");
+        }
+        try {
+            return new Department("UNKNOWN", departmentID);
+        } catch (IllegalArgumentException invalidId) {
+            return new Department("UNASSIGNED", "UNASSIGNED");
         }
     }
 

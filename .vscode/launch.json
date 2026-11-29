@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Employee Management System",
+            "request": "launch",
+            "mainClass": "gui.LoginFrame",
+            "projectName": "ass4",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}

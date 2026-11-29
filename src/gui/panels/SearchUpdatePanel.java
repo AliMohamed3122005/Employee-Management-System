@@ -22,6 +22,7 @@ public class SearchUpdatePanel extends JPanel {
     private static final Color GRID = new Color(0xD9D9D3);
 
     private final EmployeeManager employeeManager;
+    private final DepartmentManager departmentManager;
     private final List<Department> departments = new ArrayList<>();
     private final List<Employee> searchResults = new ArrayList<>();
 
@@ -63,7 +64,8 @@ public class SearchUpdatePanel extends JPanel {
         }
 
         this.employeeManager = employeeManager;
-        loadDepartments(departmentManager);
+        this.departmentManager = departmentManager;
+        refreshDepartments();
         configureTable();
 
         setLayout(new BorderLayout(16, 16));
@@ -79,6 +81,13 @@ public class SearchUpdatePanel extends JPanel {
         add(center, BorderLayout.CENTER);
         setEditorEnabled(false);
         showPaymentFields();
+
+        addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
+            public void componentShown(java.awt.event.ComponentEvent event) {
+                refreshDepartments();
+            }
+        });
     }
 
     private JPanel createHeader() {
@@ -232,10 +241,31 @@ public class SearchUpdatePanel extends JPanel {
         panel.add(field);
     }
 
-    private void loadDepartments(DepartmentManager manager) {
-        departments.addAll(manager.getAllDepartments());
+    private void refreshDepartments() {
+        String previousId = null;
+        int previousIndex = departmentField.getSelectedIndex();
+        if (previousIndex >= 0 && previousIndex < departments.size()) {
+            previousId = departments.get(previousIndex).getDepartmentId();
+        }
+
+        departments.clear();
+        departments.addAll(departmentManager.getAllDepartments());
+        departmentField.removeAllItems();
         for (Department department : departments) {
             departmentField.addItem(department.getDepartmentName());
+        }
+
+        if (previousId != null) {
+            selectDepartmentById(previousId);
+        }
+    }
+
+    private void selectDepartmentById(String departmentId) {
+        for (int i = 0; i < departments.size(); i++) {
+            if (departments.get(i).getDepartmentId().equals(departmentId)) {
+                departmentField.setSelectedIndex(i);
+                return;
+            }
         }
     }
 
@@ -346,17 +376,8 @@ public class SearchUpdatePanel extends JPanel {
 
     private void selectDepartment(Department employeeDepartment) {
         departmentField.setSelectedIndex(-1);
-        if (employeeDepartment == null) {
-            return;
-        }
-
-        for (int i = 0; i < departments.size(); i++) {
-            Department department = departments.get(i);
-            if (department.getDepartmentId().equals(
-                    employeeDepartment.getDepartmentId())) {
-                departmentField.setSelectedIndex(i);
-                return;
-            }
+        if (employeeDepartment != null) {
+            selectDepartmentById(employeeDepartment.getDepartmentId());
         }
     }
 

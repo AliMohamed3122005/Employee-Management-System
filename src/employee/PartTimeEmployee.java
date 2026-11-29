@@ -19,7 +19,7 @@ public class  PartTimeEmployee extends Employee
     //getters
     public double getHourlyRate(){return hourlyrate;}
     public double getHoursWorked(){return hoursworked;}
-    public String getEmployeeType(){return "PartTimeEmployee";}
+    public String getEmployeeType(){return "Part Time";}
 
     //setters
     public void setHourlyRate(double hourlyRate){

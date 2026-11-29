@@ -4,6 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 import gui.panels.DepartmentManagementPanel.IconType;
 import gui.panels.DepartmentManagementPanel.VectorIcon;
+import managers.AuthService;
 import managers.DepartmentManager;
 import managers.EmployeeManager;
 
@@ -11,6 +12,7 @@ class LoginFrame extends JFrame
 {
     private JTextField usernameField;
     private JPasswordField passwordField;
+    private final AuthService authService = new AuthService();
 
     LoginFrame()
     {
@@ -142,7 +144,7 @@ class LoginFrame extends JFrame
             return;
         }
 
-        if (!credentialsAreValid(username, password))
+        if (!authService.login(username, password))
         {
             JOptionPane.showMessageDialog(this, "Wrong username or password.",
                     "Login failed", JOptionPane.ERROR_MESSAGE);
@@ -165,12 +167,6 @@ class LoginFrame extends JFrame
 
         dispose();                                                         // close the login window
         new MainDashboardFrame(employeeManager, departmentManager).setVisible(true);
-    }
-
-    // TEMPORARY: AuthService is still an empty, package-private class, so GUI cannot call it.
-    private boolean credentialsAreValid(String username, String password)
-    {
-        return username.equals("admin") && password.equals("admin123");
     }
 
     public static void main(String[] args)

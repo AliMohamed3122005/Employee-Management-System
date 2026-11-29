@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="EmployeeManagementSystem" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="gui.LoginFrame" />
+    <module name="ass4" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

@@ -18,7 +18,8 @@ public class AddEmployeePanel extends JPanel {
     private static final Color IVORY = new Color(0xFBF9F1);
 
     private final EmployeeManager employeeManager;
-    private final List<Department> departments;
+    private final DepartmentManager departmentManager;
+    private final List<Department> departments = new java.util.ArrayList<>();
 
     private final JTextField idField = new JTextField(16);
     private final JTextField nameField = new JTextField(16);
@@ -41,11 +42,8 @@ public class AddEmployeePanel extends JPanel {
         }
 
         this.employeeManager = employeeManager;
-        departments = departmentManager.getAllDepartments();
-
-        for (Department department : departments) {
-            departmentField.addItem(department.getDepartmentName());
-        }
+        this.departmentManager = departmentManager;
+        refreshDepartments();
 
         setLayout(new BorderLayout(0, 20));
         setBackground(IVORY);
@@ -62,6 +60,22 @@ public class AddEmployeePanel extends JPanel {
         });
 
         showPaymentFields();
+
+        addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
+            public void componentShown(java.awt.event.ComponentEvent event) {
+                refreshDepartments();
+            }
+        });
+    }
+
+    private void refreshDepartments() {
+        departments.clear();
+        departments.addAll(departmentManager.getAllDepartments());
+        departmentField.removeAllItems();
+        for (Department department : departments) {
+            departmentField.addItem(department.getDepartmentName());
+        }
     }
 
     private JPanel createHeader() {

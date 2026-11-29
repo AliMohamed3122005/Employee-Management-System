@@ -69,7 +69,12 @@ public class EmployeeManager
         else
             throw new IllegalArgumentException("Unsupported Employee Type");
         employees.add(E);
-        saveToFile();
+        try {
+            saveToFile();
+        } catch (RuntimeException saveFailure) {
+            employees.remove(E);
+            throw saveFailure;
+        }
         return true;
     }
 
@@ -105,10 +110,16 @@ public class EmployeeManager
         }
         else
             throw new IllegalArgumentException("Unsupported Employee Type");
+        Employee previous = employees.get(index);
         employees.set(index,updated);
-        saveToFile();
+        try {
+            saveToFile();
+        } catch (RuntimeException saveFailure) {
+            employees.set(index, previous);
+            throw saveFailure;
+        }
         return true;
-    } 
+    }
 
     //deleteEmployee
     public boolean deleteEmployee(int id)
@@ -117,11 +128,16 @@ public class EmployeeManager
             throw new IllegalArgumentException("Invalid ID");
         else
         {   
-            int index = searchINXByID(id); 
+            int index = searchINXByID(id);
             if(index == -1)
                 throw new IllegalArgumentException("Employee Not Found");
-            employees.remove(index);
-            saveToFile();
+            Employee removed = employees.remove(index);
+            try {
+                saveToFile();
+            } catch (RuntimeException saveFailure) {
+                employees.add(index, removed);
+                throw saveFailure;
+            }
             return true;
         }
     }
@@ -193,7 +209,7 @@ public class EmployeeManager
             throw new IllegalArgumentException("Department Cannot Be Null");
         for(Employee E : employees)
         {
-            if(E.getDepartment() != null && E.getDepartment().getDepartmentId() == dept.getDepartmentId())
+            if(E.getDepartment() != null && E.getDepartment().getDepartmentId().equals(dept.getDepartmentId()))
                 E.setDepartment(null);
         }
         saveToFile();

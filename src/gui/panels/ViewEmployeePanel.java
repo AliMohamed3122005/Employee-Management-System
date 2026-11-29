@@ -50,6 +50,13 @@ public class ViewEmployeePanel extends JPanel
         TableStyle.configure(employeeTable);
         setColumnWidths();
         RefreshTable();
+
+        addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
+            public void componentShown(java.awt.event.ComponentEvent event) {
+                RefreshTable();
+            }
+        });
     }
     
     private JPanel createHeader()
@@ -73,8 +80,8 @@ public class ViewEmployeePanel extends JPanel
                 RefreshTable();
             }
         });
-        Header.add(Title,BorderLayout.EAST);
         Header.add(Title,BorderLayout.WEST);
+        Header.add(Refresh,BorderLayout.EAST);
 
         return Header;
     }
